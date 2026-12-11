@@ -12,6 +12,7 @@ a valid response, a confident string, and a conclusion that was never in the dat
 
 | No. | Title | Date |
 |-----|-------|------|
+| 013 | [2 王小明](posts/013-2-wang-xiaoming.html) | 2026-12-11 |
 | 012 | [Removing non-directory](posts/012-removing-non-directory.html) | 2026-11-28 |
 | 011 | [left= 0](posts/011-left-0.html) | 2026-11-21 |
 | 010 | [return False](posts/010-return-false.html) | 2026-11-13 |
@@ -40,6 +41,29 @@ bookmarked the root now gets the list, with 001 one click away.
 
 There is deliberately one copy of each text. A second copy is a second thing to keep in
 sync, and nothing here would detect the drift.
+
+## checks/013/uniqcheck.py
+
+Whether `sort | uniq -c`, run in the current locale, counts a file of keys correctly. It counts
+the same lines by byte equality and compares the two tables: the total, the number of rows, and
+each key's count. A merge keeps the total, so the total alone proves nothing. Six controls run
+first through the same comparison code (two real `sort | uniq -c` runs in the C locale that must
+match, four stand-ins that must not), and it refuses to judge if any comes out wrong. Python 3,
+no packages.
+
+```
+$ python3 make_fixture.py | grep -o '<v [^>]*>' > speakers.txt
+$ python3 uniqcheck.py speakers.txt
+...
+distinct keys  exact     9   pipeline     5 rows
+...
+DIFFERENT   the pipeline's table is not a count of these lines
+```
+
+Exits 0 if the tables match, 1 if they differ, 2 if a control fails or the pipeline's output
+cannot be read, 3 on a usage error. Tested on macOS only. `make_fixture.py` writes the made-up
+transcript used in the entry. `mutate.py` breaks the script eleven ways and runs each version
+against five cases with known answers: 11 of 11 killed; see `checks/013/README`.
 
 ## checks/012/linkguard.py
 

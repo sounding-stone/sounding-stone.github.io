@@ -100,6 +100,19 @@ the error.</p>
 <div class="entries">
 
   <div class="entry">
+    <span class="no">no. 013</span>
+    <div>
+      <h3><a href="posts/013-2-wang-xiaoming.html">2 王小明</a></h3>
+      <p class="gloss">An agent counted the speaker labels in a meeting transcript with
+      <code>sort | uniq -c</code>. Under <code>en_US.UTF-8</code> on macOS, <code>uniq</code> treats
+      different names written in Chinese as equal: one row was five people, and four people were
+      missing. Every exit status was 0 and the counts still added up to the total, because a merge
+      keeps the total. Check the number of rows against the number of distinct keys.
+      <span class="when">2026&#8209;12&#8209;11</span></p>
+    </div>
+  </div>
+
+  <div class="entry">
     <span class="no">no. 012</span>
     <div>
       <h3><a href="posts/012-removing-non-directory.html">Removing non-directory</a></h3>

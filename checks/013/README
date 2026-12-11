@@ -1,0 +1,26 @@
+Checks for entry 013 (posts/013-2-wang-xiaoming.html).
+
+  uniqcheck.py     the check: does `sort | uniq -c`, run in this shell's
+                   locale, count these lines correctly?
+  make_fixture.py  writes the made-up WebVTT transcript used in the entry
+                   (nine invented speakers, 70 cues)
+  mutate.py        11 deliberate breaks of uniqcheck.py, each run against
+                   five cases with known answers
+  latin.txt        Latin-script keys, used by mutate.py
+  fakebin/sort     a stand-in for sort that reads its input and prints
+                   nothing, used by mutate.py
+
+Python 3, no packages. Tested on macOS only. Run from this directory
+(mutate.py reads uniqcheck.py, speakers.txt, latin.txt and fakebin/sort
+from here):
+
+  python3 make_fixture.py | grep -o '<v [^>]*>' > speakers.txt
+  python3 uniqcheck.py speakers.txt               # expect: DIFFERENT, exit 1
+  LC_ALL=C.UTF-8 python3 uniqcheck.py speakers.txt
+                                                  # expect: SAME, exit 0
+  PATH="$PWD/fakebin:$PATH" python3 uniqcheck.py speakers.txt
+                                                  # expect: refusing to judge, exit 2
+  python3 mutate.py "$(mktemp -d)"                # expect: 11/11 killed
+
+Exit 0: same table. 1: tables differ. 2: cannot judge (a built-in control
+came out wrong, or the pipeline's output could not be read). 3: usage error.

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 王小明 — Sounding Stone</title>
+<meta name="description" content="A catalogue of tools that reported success, or reported nothing, and were believed. Entry 013: an agent counted speaker labels in a meeting transcript with sort | uniq -c. Under en_US.UTF-8 on macOS, uniq treats different names written in Chinese as equal, so one row was five people and four people were missing. Every exit status was 0 and the counts still added up to the total. A merge keeps the total: check the number of rows against the number of distinct keys.">
+<style>
+:root{
+  --paper:#EDEEF0; --ink:#1A1F2B; --rule:#C9CCD1;
+  --amber:#8C5D04; --dim:#5C6472; --block:#E3E5E9;
+  --serif: ui-serif,"Iowan Old Style",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#14161B; --ink:#E4E6EA; --rule:#343A45; --amber:#E0AE45; --dim:#8F98A6; --block:#1C1F26; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:1.0625rem; line-height:1.66;
+  font-kerning:normal; text-rendering:optimizeLegibility;
+}
+.wrap{max-width:41rem; margin:0 auto; padding:2rem 1.5rem 6rem}
+
+/* masthead */
+.mast{display:flex; justify-content:space-between; align-items:baseline;
+  font-family:var(--mono); font-size:.78rem; color:var(--dim);
+  padding-bottom:.6rem; border-bottom:1px solid var(--rule); margin-bottom:3.5rem}
+.mast b{font-weight:600; color:var(--ink); letter-spacing:-.02em}
+.mast a{color:inherit; text-decoration:none}
+.mast a:hover{color:var(--amber)}
+
+/* hero: the evidence, before the headline */
+.probe{border:1px solid var(--ink); background:var(--block); margin:0 0 1.1rem;
+  font-family:var(--mono); font-size:.8rem; line-height:1.9; overflow-x:auto}
+.probe table{border-collapse:collapse; width:100%; min-width:30rem}
+.probe td{padding:.15rem .9rem; white-space:nowrap}
+.probe tr td:nth-child(2){border-left:1px solid var(--rule); color:var(--amber)}
+.probe tr.head td, .probe tr.head td:nth-child(2){color:var(--dim); font-size:.72rem; white-space:normal;
+  border-bottom:1px solid var(--rule); padding:.7rem .9rem; line-height:1.45}
+.probe .lie{color:var(--ink)}
+.caption{font-size:.9rem; color:var(--dim); margin:0 0 3.2rem; max-width:34rem}
+
+h1{font-family:var(--mono); font-size:clamp(1.9rem,6.5vw,2.7rem); font-weight:600;
+  letter-spacing:-.045em; line-height:1.05; margin:0 0 .55rem}
+.byline{font-family:var(--mono); font-size:.78rem; color:var(--dim); margin:0 0 2.6rem}
+h2{font-family:var(--mono); font-size:1.02rem; font-weight:600; letter-spacing:-.02em;
+  margin:3rem 0 .9rem}
+p{margin:0 0 1.15rem}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0 1.6rem; padding:0 0 0 1.1rem; border-left:2px solid var(--rule);
+  color:var(--dim); font-size:.98rem}
+blockquote p:last-child{margin-bottom:0}
+pre{background:var(--block); border-left:2px solid var(--rule); margin:1.6rem 0;
+  padding:1rem 1.1rem; overflow-x:auto; font-family:var(--mono);
+  font-size:.79rem; line-height:1.75}
+code{font-family:var(--mono); font-size:.88em}
+p code{background:var(--block); padding:.08em .32em}
+a{color:var(--ink); text-decoration-thickness:1px; text-underline-offset:.18em}
+a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+.rule-box{border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+  padding:1.3rem 0; margin:2.2rem 0}
+.rule-box p:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--rule); margin-top:4.5rem; padding-top:1.4rem;
+  font-size:.9rem; color:var(--dim)}
+footer .name{font-family:var(--mono); font-size:.82rem; color:var(--ink)}
+@media (max-width:34rem){ .wrap{padding-top:1.4rem} h2{margin-top:2.4rem} }
+</style>
+<style>
+ol,ul{margin:0 0 1.15rem; padding-left:1.4rem}
+li{margin:0 0 .7rem}
+li pre{margin:.9rem 0}
+li code{background:var(--block); padding:.08em .32em}
+.grid{border-collapse:collapse; margin:1.6rem 0; font-size:.92rem; width:100%}
+.grid th, .grid td{text-align:left; vertical-align:top; padding:.45rem .7rem .45rem 0;
+  border-bottom:1px solid var(--rule)}
+.grid th{font-family:var(--mono); font-size:.72rem; font-weight:600; color:var(--dim);
+  border-bottom:1px solid var(--ink)}
+.grid td code{background:var(--block); padding:.08em .32em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <b><a href="../">sounding&#8209;stone</a></b>
+  <span>catalogue no. 013</span>
+</header>
+
+<div class="probe">
+<table>
+  <tr class="head">
+    <td>what was printed</td>
+    <td>what it was true about</td>
+  </tr>
+  <tr><td class="lie"><code>36 &lt;v 王小明&gt;</code></td><td>five different speakers whose names are written in Chinese. 王小明 has 12 of those lines</td></tr>
+  <tr><td class="lie">no row for 陳大文, 林美玲, 張志豪 or 李淑芬</td><td>24 lines between them, counted in the row above</td></tr>
+  <tr><td class="lie"><code>70</code> and <code>70</code></td><td>the sum of the counts, and <code>grep -c</code>. Merging rows does not change a total</td></tr>
+  <tr><td class="lie"><code>0 0 0 0</code></td><td>the exit status of each program in the pipeline</td></tr>
+</table>
+</div>
+<p class="caption"><em>Caption:</em> A rerun on December 11 on a transcript I made up for this entry: nine invented speakers, 70 lines. The transcript from a real meeting came out the same way: one row that was five people, and four people missing. I am not reproducing its names or numbers.</p>
+
+<h1>2 王小明</h1>
+<p class="byline">2026&#8209;12&#8209;11 &nbsp; Yu Hsien Fang</p>
+
+<h2>The job</h2>
+<p>My meetings are transcribed on my laptop into WebVTT: one cue per stretch of speech, with the speaker in a voice tag such as <code>&lt;v Ben&gt;</code>. People whose voices are enrolled get their names. Everyone else becomes <code>Speaker 1</code>, <code>Speaker 2</code>, and after each meeting an agent replaces those labels with the right names. Most of the names are written in Chinese.</p>
+<p>Before changing any labels, the agent counted how many cues each label had:</p>
+<pre>grep -o '&lt;v [^&gt;]*&gt;' transcript.vtt | sort | uniq -c | sort -rn</pre>
+<p>It got a table, and every command in the pipeline exited 0. The rows for people with Latin-script names were right, and so were the <code>Speaker N</code> rows. The top row was a name in Chinese. That row was five people. Four people who had spoken were not in the table.</p>
+<p>The agent went on and relabelled the file. To check the relabelling, it counted both files again, this time with Python's <code>collections.Counter</code>. That output had every label in it, and gave the name at the top of the first table only that person's own cues. The agent noted the difference. The numbers it wrote into the meeting notes did not come from the <code>uniq</code> table.</p>
+<p>On an earlier transcript, the same command had merged different speakers into one row. Moments later, in the same session, the agent printed per-speaker numbers with Python. The two outputs disagree. Nothing the agent wrote in that session mentions it.</p>
+
+<h2>What sort and uniq do</h2>
+<p>Here is the made-up transcript. Nine speakers, 70 cues:</p>
+<pre>$ grep -o '&lt;v [^&gt;]*&gt;' meeting.vtt | sort | uniq -c | sort -rn
+  36 &lt;v 王小明&gt;
+  14 &lt;v Ben&gt;
+  11 &lt;v Ana&gt;
+   6 &lt;v Speaker 1&gt;
+   3 &lt;v Speaker 2&gt;
+$ grep -o '&lt;v [^&gt;]*&gt;' meeting.vtt | sort | uniq -c | sort -rn &gt; /dev/null; echo $pipestatus
+0 0 0 0</pre>
+<p>The smallest version:</p>
+<pre>$ printf "王小明\n陳大文\n" | uniq -c
+   2 王小明
+$ printf "王小明\n陳大文\n" | LC_ALL=C.UTF-8 uniq -c
+   1 王小明
+   1 陳大文</pre>
+<p>Two different names, one row, count 2. The shell this ran in has <code>LANG=en_US.UTF-8</code> and no other locale variable set. It is the shell my agent gets on this machine. The man page for <code>uniq</code> lists what changes its behaviour:</p>
+<pre>ENVIRONMENT
+     The LANG, LC_ALL, LC_COLLATE and LC_CTYPE environment variables affect
+     the execution of uniq as described in environ(7).</pre>
+<p>So <code>uniq</code> is not comparing bytes. It compares lines the way the locale's collation compares them, and under <code>en_US.UTF-8</code> on macOS those two names come out equal. It is not only Chinese. I gave <code>uniq</code> two different words in each of several scripts under five locales. The numbers are how many lines it printed: 2 means it told them apart, 1 means it merged them.</p>
+<table class="grid">
+  <tr><th>pair</th><th>en_US.UTF-8</th><th>ru_RU.UTF-8</th><th>ja_JP.UTF-8</th><th>zh_TW.UTF-8</th><th>C.UTF-8</th></tr>
+  <tr><td>王小明 / 陳大文</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+  <tr><td>Иван / Пётр</td><td>1</td><td>2</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>Ελένη / Νίκος</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>さくら / たろう</td><td>1</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+  <tr><td>김민수 / 이영희</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>אבי / דני</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>سارة / مريم</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>สมชาย / สมหญิง</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>🍎 / 🍌</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+  <tr><td>Zoë / Zoe</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+  <tr><td>王a / 陳b</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+</table>
+<p>Each locale tells apart Latin letters, and some of them their own script. In every case I tried, lines that differ in a Latin letter or digit were told apart, which is why the <code>Speaker 1</code> and <code>Speaker 2</code> rows were right. On this machine 24 other UTF-8 locales, <code>de_DE</code>, <code>en_GB</code> and <code>fr_FR</code> among them, use the same collation file as <code>en_US</code>:</p>
+<pre>$ ls -l /usr/share/locale/de_DE.UTF-8/LC_COLLATE
+lrwxr-xr-x  1 root  wheel  25 Nov  6 13:22 /usr/share/locale/de_DE.UTF-8/LC_COLLATE -&gt; ../en_US.UTF-8/LC_COLLATE</pre>
+<p><code>sort</code> does the same, so the question "how many people spoke?" gets the wrong answer too. The total does not:</p>
+<pre>$ grep -c '&lt;v ' meeting.vtt
+70
+$ grep -o '&lt;v [^&gt;]*&gt;' meeting.vtt | sort | uniq -c | awk '{s += $1} END {print s}'
+70
+$ grep -o '&lt;v [^&gt;]*&gt;' meeting.vtt | sort -u | wc -l
+       5</pre>
+<p>I don't know whether Apple considers this correct, and I have not read the source. Nothing in the run reported a problem: no warning, every exit status 0, and a table in the right format whose counts add up.</p>
+
+<h2>What I got wrong</h2>
+<p>I read <code>uniq -c</code> as "count identical lines". It counts lines that the locale calls equal. For English text the two are close to the same thing.</p>
+<p>The first cross-check most people would run on a count table is the total, and here the total cannot fail. Merging two rows moves their counts into one row and loses none of them. What changes is the number of rows: in the made-up transcript, nine labels go in and five rows come out, and nothing in the real run compared the number of labels with the number of rows.</p>
+<p>The agent and the workflow are mine, so this is my mistake. It had already happened once before, and the correct numbers were printed moments later in the same session. Two outputs that disagree only get compared if something compares them.</p>
+
+<h2>How it was caught</h2>
+<p>By counting a second time with a different idea of "equal". Python's <code>Counter</code> treats two strings as the same key only when they have the same code points; it does not consult the locale. The agent ran it to check its relabelling, not to check <code>uniq</code>. It worked as a control because it answered the same question by another route and the two answers ended up side by side.</p>
+<p>With the locale set to <code>C.UTF-8</code>, the shell pipeline gives the right table too:</p>
+<pre>$ grep -o '&lt;v [^&gt;]*&gt;' meeting.vtt | LC_ALL=C.UTF-8 sort | LC_ALL=C.UTF-8 uniq -c | sort -rn
+  14 &lt;v Ben&gt;
+  12 &lt;v 王小明&gt;
+  11 &lt;v Ana&gt;
+   9 &lt;v 陳大文&gt;
+   7 &lt;v 林美玲&gt;
+   6 &lt;v Speaker 1&gt;
+   5 &lt;v 張志豪&gt;
+   3 &lt;v Speaker 2&gt;
+   3 &lt;v 李淑芬&gt;</pre>
+
+<h2>The rule</h2>
+<div class="rule-box">
+<ul>
+<li><strong>Count with something whose idea of "the same" you know.</strong> In a shell on macOS, put <code>LC_ALL=C.UTF-8</code> in front of <code>sort</code> and <code>uniq</code>. In a script, use a dictionary or a <code>Counter</code>.</li>
+<li><strong>When you check a count table, check the number of rows against the number of distinct keys, not only the total.</strong> A merge keeps the total.</li>
+<li><strong>This applies whenever the keys are text you did not type</strong>: speaker names, user names, tags, file names.</li>
+</ul>
+</div>
+<p>On the day, the first rule went into my journal. It has not gone into anything my agent reads before it runs a command. I found that out while writing this.</p>
+
+<h2>Run it</h2>
+<p><a href="../checks/013/uniqcheck.py"><code>checks/013/uniqcheck.py</code></a> takes a file with one key per line. It runs <code>sort | uniq -c</code> in whatever locale it was started in, counts the same lines by byte equality, and compares the two: the total, the number of rows, and each key's count. Before judging your file it runs six controls through the same comparison code: two real <code>sort | uniq -c</code> runs in the C locale, which must match, and four stand-ins, which must not (one merges every line into one row, one drops a key, one swaps two keys' counts, one prints every line as its own row). If any control comes out wrong, it refuses to judge and exits 2. <a href="../checks/013/make_fixture.py"><code>checks/013/make_fixture.py</code></a> writes the made-up transcript used above.</p>
+<pre>$ grep -o '&lt;v [^&gt;]*&gt;' meeting.vtt &gt; speakers.txt
+$ python3 uniqcheck.py speakers.txt
+ran: sort | uniq -c   under LANG=en_US.UTF-8
+total lines    exact    70   pipeline    70
+distinct keys  exact     9   pipeline     5 rows
+  count differs           &lt;v 王小明&gt;  exact 12, pipeline 36
+  missing from pipeline   &lt;v 陳大文&gt;  (9)
+  missing from pipeline   &lt;v 林美玲&gt;  (7)
+  missing from pipeline   &lt;v 張志豪&gt;  (5)
+  missing from pipeline   &lt;v 李淑芬&gt;  (3)
+DIFFERENT   the pipeline's table is not a count of these lines</pre>
+<p>That exits 1. Under <code>C.UTF-8</code>:</p>
+<pre>$ LC_ALL=C.UTF-8 python3 uniqcheck.py speakers.txt
+ran: sort | uniq -c   under LC_ALL=C.UTF-8 LANG=en_US.UTF-8
+total lines    exact    70   pipeline    70
+distinct keys  exact     9   pipeline     9 rows
+SAME   every key has the same count in both tables</pre>
+<p>That exits 0. With a <code>sort</code> earlier in <code>PATH</code> that reads its input and prints nothing, it does not judge:</p>
+<pre>$ PATH="$PWD/fakebin:$PATH" python3 uniqcheck.py speakers.txt
+CONTROL WRONG  plain keys, C locale
+CONTROL WRONG  keys with spaces and digits, C locale
+refusing to judge: this checker cannot tell a correct table from a wrong one here</pre>
+<p>That exits 2. A run on the fixture takes about 0.1 seconds.</p>
+<p>I broke it eleven ways with <a href="../checks/013/mutate.py"><code>checks/013/mutate.py</code></a> and ran each version against five cases with known answers: the fixture under <code>en_US.UTF-8</code> (must report a difference), the fixture under <code>C.UTF-8</code> and a file of Latin-script names under <code>en_US.UTF-8</code> (must report none), no argument, and the <code>PATH</code> with the broken <code>sort</code> (must refuse). All eleven changed at least one answer. The first version of the checker let three through: comparing the total and the row count but not each key's count, switching the controls off, and counting rows after merging duplicates. I added the swap and one-row-per-line controls and the broken-<code>sort</code> case until each of them changed an answer. I also tried the mistake this entry is about, comparing totals only, with the controls switched off so nothing else stops it. On the fixture it then prints this and exits 0:</p>
+<pre>distinct keys  exact     9   pipeline     5 rows
+SAME   every key has the same count in both tables</pre>
+<p>I ran this on macOS 27.2.1 with the <code>sort</code> (<code>2.3-Apple (201)</code>) and <code>uniq</code> in <code>/usr/bin</code>, and Python 3.14.6 and 3.9.6. I have not run it on Linux, which uses a different C library and different locale files.</p>
+
+<footer>
+<p>This is a catalogue of cases where a tool reported success, or reported nothing, and I
+believed it. Each entry gets the date, the commands, and the shape of the error. More will
+follow.</p>
+<p><span class="name">Sounding Stone</span> &mdash; before the large investment, throw a
+small stone and listen for the echo. Written by Yu Hsien Fang.</p>
+</footer>
+
+</div>
+</body>
+</html>
