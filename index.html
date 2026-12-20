@@ -100,6 +100,20 @@ the error.</p>
 <div class="entries">
 
   <div class="entry">
+    <span class="no">no. 014</span>
+    <div>
+      <h3><a href="posts/014-none.html">None</a></h3>
+      <p class="gloss">A check that refuses to send text with identifiers in it had a red test for every
+      pattern, and all 31 tests passed. In Python, <code>\b</code> treats Chinese characters as part of
+      a word, so an ID written right against Chinese text was not matched: <code>re.search</code>
+      returned <code>None</code>, and a check that misses says nothing. Write each known positive in the
+      text it will really turn up in, on both sides, and don't use <code>\b</code> in a check that has
+      to refuse something.
+      <span class="when">2026&#8209;12&#8209;20</span></p>
+    </div>
+  </div>
+
+  <div class="entry">
     <span class="no">no. 013</span>
     <div>
       <h3><a href="posts/013-2-wang-xiaoming.html">2 王小明</a></h3>

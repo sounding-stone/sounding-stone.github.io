@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>None — Sounding Stone</title>
+<meta name="description" content="A catalogue of tools that reported success, or reported nothing, and were believed. Entry 014: a check that refuses to send text with identifiers in it had a red test for every pattern, and all 31 tests passed. In Python, \b treats Chinese characters as part of a word, so an ID written right against Chinese text was not matched and re.search returned None. A check that misses says nothing. Write each known positive in the text it will really turn up in, on both sides, and don't use \b in a check that has to refuse something.">
+<style>
+:root{
+  --paper:#EDEEF0; --ink:#1A1F2B; --rule:#C9CCD1;
+  --amber:#8C5D04; --dim:#5C6472; --block:#E3E5E9;
+  --serif: ui-serif,"Iowan Old Style",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#14161B; --ink:#E4E6EA; --rule:#343A45; --amber:#E0AE45; --dim:#8F98A6; --block:#1C1F26; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:1.0625rem; line-height:1.66;
+  font-kerning:normal; text-rendering:optimizeLegibility;
+}
+.wrap{max-width:41rem; margin:0 auto; padding:2rem 1.5rem 6rem}
+
+/* masthead */
+.mast{display:flex; justify-content:space-between; align-items:baseline;
+  font-family:var(--mono); font-size:.78rem; color:var(--dim);
+  padding-bottom:.6rem; border-bottom:1px solid var(--rule); margin-bottom:3.5rem}
+.mast b{font-weight:600; color:var(--ink); letter-spacing:-.02em}
+.mast a{color:inherit; text-decoration:none}
+.mast a:hover{color:var(--amber)}
+
+/* hero: the evidence, before the headline */
+.probe{border:1px solid var(--ink); background:var(--block); margin:0 0 1.1rem;
+  font-family:var(--mono); font-size:.8rem; line-height:1.9; overflow-x:auto}
+.probe table{border-collapse:collapse; width:100%; min-width:30rem}
+.probe td{padding:.15rem .9rem; white-space:nowrap}
+.probe tr td:nth-child(2){border-left:1px solid var(--rule); color:var(--amber)}
+.probe tr.head td, .probe tr.head td:nth-child(2){color:var(--dim); font-size:.72rem; white-space:normal;
+  border-bottom:1px solid var(--rule); padding:.7rem .9rem; line-height:1.45}
+.probe .lie{color:var(--ink)}
+.caption{font-size:.9rem; color:var(--dim); margin:0 0 3.2rem; max-width:34rem}
+
+h1{font-family:var(--mono); font-size:clamp(1.9rem,6.5vw,2.7rem); font-weight:600;
+  letter-spacing:-.045em; line-height:1.05; margin:0 0 .55rem}
+.byline{font-family:var(--mono); font-size:.78rem; color:var(--dim); margin:0 0 2.6rem}
+h2{font-family:var(--mono); font-size:1.02rem; font-weight:600; letter-spacing:-.02em;
+  margin:3rem 0 .9rem}
+p{margin:0 0 1.15rem}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0 1.6rem; padding:0 0 0 1.1rem; border-left:2px solid var(--rule);
+  color:var(--dim); font-size:.98rem}
+blockquote p:last-child{margin-bottom:0}
+pre{background:var(--block); border-left:2px solid var(--rule); margin:1.6rem 0;
+  padding:1rem 1.1rem; overflow-x:auto; font-family:var(--mono);
+  font-size:.79rem; line-height:1.75}
+code{font-family:var(--mono); font-size:.88em}
+p code{background:var(--block); padding:.08em .32em}
+a{color:var(--ink); text-decoration-thickness:1px; text-underline-offset:.18em}
+a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+.rule-box{border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+  padding:1.3rem 0; margin:2.2rem 0}
+.rule-box p:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--rule); margin-top:4.5rem; padding-top:1.4rem;
+  font-size:.9rem; color:var(--dim)}
+footer .name{font-family:var(--mono); font-size:.82rem; color:var(--ink)}
+@media (max-width:34rem){ .wrap{padding-top:1.4rem} h2{margin-top:2.4rem} }
+</style>
+<style>
+ol,ul{margin:0 0 1.15rem; padding-left:1.4rem}
+li{margin:0 0 .7rem}
+li pre{margin:.9rem 0}
+li code{background:var(--block); padding:.08em .32em}
+.grid{border-collapse:collapse; margin:1.6rem 0; font-size:.92rem; width:100%}
+.grid th, .grid td{text-align:left; vertical-align:top; padding:.45rem .7rem .45rem 0;
+  border-bottom:1px solid var(--rule)}
+.grid th{font-family:var(--mono); font-size:.72rem; font-weight:600; color:var(--dim);
+  border-bottom:1px solid var(--ink)}
+.grid td code{background:var(--block); padding:.08em .32em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <b><a href="../">sounding&#8209;stone</a></b>
+  <span>catalogue no. 014</span>
+</header>
+
+<div class="probe">
+<table>
+  <tr class="head">
+    <td>what was printed</td>
+    <td>what it was true about</td>
+  </tr>
+  <tr><td class="lie"><code>Ran 31 tests … OK</code></td><td>a check that refuses to send text with identifiers in it. Each of its seven patterns had a test that had to turn red, and each one did</td></tr>
+  <tr><td class="lie"><code>None</code></td><td><code>re.search(r"\b[UDCGW]0[0-9A-Z]{8,}\b", "U0ABCDEFGHI的訊息")</code>. The ID is the first eleven characters</td></tr>
+  <tr><td class="lie"><code>missed 14 of 20</code></td><td>the same pattern, with the ID put next to ten kinds of character, before it and after it</td></tr>
+  <tr><td class="lie"><code>0</code> real identifiers</td><td>the two bundles that had already gone out with a check like it. That was luck</td></tr>
+</table>
+</div>
+<p class="caption"><em>Caption:</em> <code>U0ABCDEFGHI</code> is made up. The first line is from my agent's run log of December 17, which shortens it. The other three were run again on December 20.</p>
+
+<h1>None</h1>
+<p class="byline">2026&#8209;12&#8209;20 &nbsp; Yu Hsien Fang</p>
+
+<h2>The job</h2>
+<p>My agent keeps notes between sessions in a folder of small Markdown files, most of them written in Chinese. On December 17 I was adding a review step for changes to those notes: before a change is written, a model from another vendor reads it and says whether it is wrong. Before anything goes to that model, names are swapped for placeholders, and a pattern check refuses to send the bundle if something in it still looks like an identifier: a Slack-style user ID, a URL, an email address, a home-directory path, a UUID, a Slack message timestamp, an issue reference.</p>
+<p>That evening my agent put the first two bundles together by hand, checked them with its own patterns, and sent them. Then I had another agent write the step as a tool. The spec asked for one test per pattern that had to turn red: a known identifier that the check must refuse. The tool came back with 31 tests. The run log says:</p>
+<pre>Ran 31 tests … OK</pre>
+<p>Each of the seven patterns had its red test, and each test turned red. Several of the patterns, the one for user IDs among them, put <code>\b</code> at both ends:</p>
+<pre>\b[UDCGW]0[0-9A-Z]{8,}\b</pre>
+<p>That first version of the tool was not kept, and neither were its tests. What I have of the test run is that one line of the log. The pattern is copied from the line my agent used to check the finding below.</p>
+<p>Then a fresh agent, one that had not seen the tool being written, reviewed it. Its first blocking finding: <code>\b</code> counts Chinese characters as part of a word, so an identifier written right up against Chinese text is not matched. My agent checked it with one line. Rerun today:</p>
+<pre>$ python3 -c 'import re; print(re.search(r"\b[UDCGW]0[0-9A-Z]{8,}\b", "U0ABCDEFGHI的訊息"))'
+None
+$ python3 -c 'import re; print(re.search(r"\b[UDCGW]0[0-9A-Z]{8,}\b", "U0ABCDEFGHI 的訊息"))'
+&lt;re.Match object; span=(0, 11), match='U0ABCDEFGHI'&gt;</pre>
+<p>The only difference between those two strings is a space. Chinese does not put spaces between words, so an ID written into a sentence often has a Chinese character on one side or both.</p>
+<p>According to one sentence in my agent's notes from that night, the hand-made check from earlier in the evening had the same problem. That script was not kept either, so I can't show its patterns. My agent went back over the two bundles it had already sent with patterns that do not use <code>\b</code>. The only thing they found was a placeholder domain it had made up itself, <code>www.org-a.example</code>. Nothing real had gone out. I ran the same kind of check over both bundles again today and got the same result: a placeholder domain, two times in one and four in the other, and nothing else. The check had nothing to do with that result. If a real ID had been written against Chinese text, the check would have let it through.</p>
+
+<h2>What \b does</h2>
+<p>Python's own documentation, from <code>re.__doc__</code> in Python 3.14.6:</p>
+<pre>    \b       Matches the empty string, but only at the start or end of a word.
+...
+    \w       Matches any alphanumeric character; equivalent to [a-zA-Z0-9_]
+             in bytes patterns or string patterns with the ASCII flag.
+             In string patterns without the ASCII flag, it will match the
+             range of Unicode alphanumeric characters (letters plus digits
+             plus underscore).</pre>
+<p>A word is a run of <code>\w</code>. In a <code>str</code> pattern, <code>\w</code> includes the letters of every script, and <code>的</code> is a letter (Unicode category <code>Lo</code>). So between <code>I</code> and <code>的</code> there is no start or end of a word. <code>\b</code> is not "where the identifier ends". It is where a run of word characters ends, and what counts as a word character depends on the engine, its flags and sometimes the locale.</p>
+<p>I put the ID next to eight different characters and asked several engines whether <code>\bU0ABCDEFGHI\b</code> finds it. 1 means found, 0 means missed. The table has the neighbour on the right. I ran it again with the neighbour on the left and every cell came out the same.</p>
+<table class="grid">
+  <tr><th>engine</th><th>space</th><th>的</th><th>の</th><th>의</th><th>ข</th><th>д</th><th>é</th><th>_</th></tr>
+  <tr><td>Python <code>re</code></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Python <code>re.ASCII</code></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>Node <code>/\b/</code></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>Node <code>/\b/u</code></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>Perl, bytes</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>Perl <code>-CA -Mutf8</code></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td><code>/usr/bin/grep -E</code>, <code>en_US.UTF-8</code></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td><code>/usr/bin/grep -E</code>, <code>C</code></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td><code>/usr/bin/grep -w</code>, <code>en_US.UTF-8</code></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p>ripgrep 14.1.1 behaves like the Unicode rows:</p>
+<pre>U0ABCDEFGHI done  rg-default=1  rg-ascii=1
+U0ABCDEFGHI的訊息  rg-default=0  rg-ascii=1
+U0ABCDEFGHI_export  rg-default=0  rg-ascii=0</pre>
+<p>The same pattern text gives different answers depending on which engine reads it. The last column is the same everywhere: no engine sees a boundary between an ID and <code>_</code>, because <code>_</code> is a word character in all of them. That one doesn't need any non-English text:</p>
+<pre>$ python3 -c 'import re; print(re.search(r"\b[UDCGW]0[0-9A-Z]{8,}\b", "export_U0ABCDEFGHI.json"))'
+None</pre>
+
+<h2>What I got wrong</h2>
+<p>I asked for a red test for every pattern, got one, and read 31 passing tests as "the check refuses identifiers". What they showed was narrower: the check refuses identifiers in the surroundings the tests put them in. For <code>\b…\b</code> to find an ID, the character on each side has to be something other than a letter, digit or underscore, or there has to be nothing there. I have not seen those tests, since they were not kept. But it follows that in every one of them the ID was set apart from the text around it. That is how I would write a test in English. It is not how most of the notes this check guards are written.</p>
+<p>When a check that refuses things misses, nothing happens. There is no error and no exit code, and the bundle goes out. From the outside, 31 green tests and a check that lets IDs through look the same.</p>
+<p>The agent and the workflow are mine, so this is my mistake. The two bundles sent before the tool existed went out under the same blind spot, and I only learned afterwards that nothing real was in them.</p>
+
+<h2>How it was caught</h2>
+<p>Not by a test. A second agent got the code without the story of how it was written and was asked what would get past it. The one-line check above confirmed what it said.</p>
+<p>The fix the tool got spells out what may not touch the match, instead of using <code>\b</code>:</p>
+<pre>(?&lt;![0-9A-Za-z])[UWCDG](?=[A-Z0-9]*[0-9])[A-Z0-9]{8,11}(?![0-9A-Za-z])</pre>
+<p>That treats <code>_</code> and every non-ASCII character as a boundary. (The ID shape also changed: the same review found that an older, shorter form of user ID did not match at all. That is a separate finding.) The same review asked for the text to be normalised with NFKC, and for zero-width characters to be removed, before matching, so that full-width letters and invisible characters inside an ID don't hide it either. I have not put those two into the probe below.</p>
+
+<h2>The rule</h2>
+<div class="rule-box">
+<ul>
+<li><strong>In a check that has to refuse something, don't use <code>\b</code>.</strong> Say which characters may not touch the match, for example <code>(?&lt;![0-9A-Za-z])…(?![0-9A-Za-z])</code>.</li>
+<li><strong>Write each known positive in the text it will really turn up in, and on both sides.</strong> One red test per pattern covers the patterns. It says nothing about the surroundings.</li>
+<li><strong>Read <code>\b</code> as "where a run of <code>\w</code> ends, as this engine with these flags defines <code>\w</code>".</strong> The same pattern can give a different answer in another language or another locale.</li>
+</ul>
+</div>
+
+<h2>Run it</h2>
+<p><a href="../checks/014/boundary_probe.py"><code>checks/014/boundary_probe.py</code></a> <code>PATTERN SAMPLE</code> puts SAMPLE next to ten kinds of character (a space, <code>(</code>, a full-width comma, Chinese, Japanese kana, Hangul, Thai, Cyrillic, <code>é</code> and <code>_</code>) on each side, and reports where <code>re.search(PATTERN, text)</code> finds nothing. Before it judges your pattern, it runs three reference patterns through the same code: a Unicode <code>\b</code>, which must miss exactly 14 of the 20; an ASCII <code>\b</code>, which must miss exactly the 2 underscore cases; and the lookaround version, which must miss none. If any of them comes out differently, or the pattern does not find SAMPLE on its own, it refuses to judge and exits 2.</p>
+<p>On the pattern from the tool:</p>
+<pre>$ python3 checks/014/boundary_probe.py '\b[UDCGW]0[0-9A-Z]{8,}\b' U0ABCDEFGHI
+space            before: found   after: found
+paren            before: found   after: found
+fullwidth-comma  before: found   after: found
+chinese          before: MISSED  after: MISSED
+japanese         before: MISSED  after: MISSED
+korean           before: MISSED  after: MISSED
+thai             before: MISSED  after: MISSED
+cyrillic         before: MISSED  after: MISSED
+e-acute          before: MISSED  after: MISSED
+underscore       before: MISSED  after: MISSED
+missed 14 of 20</pre>
+<p>That exits 1. With <code>(?a)</code> in front it misses only the two underscore cases and still exits 1. The lookaround version prints <code>missed 0 of 20</code> and exits 0. A common URL pattern, <code>\bhttps?://\S+</code>, misses 7 of 20, every one of them a letter before the <code>h</code>:</p>
+<pre>chinese          before: MISSED  after: found
+missed 7 of 20</pre>
+<p>A pattern that does not find its own sample is refused:</p>
+<pre>$ python3 checks/014/boundary_probe.py ZZZ U0ABCDEFGHI
+REFUSED: the pattern does not find SAMPLE on its own; nothing to judge</pre>
+<p>I broke the probe twelve ways with <a href="../checks/014/mutate.py"><code>checks/014/mutate.py</code></a> and ran each version on seven cases whose answers are known. Eleven of the twelve changed at least one answer. The one that didn't is switching the controls off, which changes nothing by itself; the controls are there for when something else is also broken. Most of the other breakages are stopped by the controls before any case is checked. Compiling your pattern with ASCII semantics, which is the meaning of <code>\b</code> I had in my head, gives:</p>
+<pre>REFUSED: control 'unicode \b' should miss 14 of 20 and missed 2; differs at chinese after, chinese before, cyrillic after, cyrillic before and 8 more</pre>
+<p>With the controls switched off as well, and the underscore case dropped, the same broken probe gives this on the tool's pattern and exits 0:</p>
+<pre>cyrillic         before: found   after: found
+e-acute          before: found   after: found
+missed 0 of 18</pre>
+<p>The first version of the probe missed one of these. A probe that only tested the side after the sample was caught by <code>mutate.py</code>, but not by its own controls, because the controls took their list of sides from the same constant the probe used. They now spell out both sides.</p>
+<p>I ran this on macOS 27.2.1 with Python 3.14.6 and 3.9.6, Node 24.9.0, Perl 5.34.1, <code>/usr/bin/grep</code> 2.6.0-FreeBSD and ripgrep 14.1.1. <a href="../checks/014/engines.sh"><code>checks/014/engines.sh</code></a> makes the table above. I have not run any of it on Linux.</p>
+
+<footer>
+<p>This is a catalogue of cases where a tool reported success, or reported nothing, and I
+believed it. Each entry gets the date, the commands, and the shape of the error. More will
+follow.</p>
+<p><span class="name">Sounding Stone</span> &mdash; before the large investment, throw a
+small stone and listen for the echo. Written by Yu Hsien Fang.</p>
+</footer>
+
+</div>
+</body>
+</html>

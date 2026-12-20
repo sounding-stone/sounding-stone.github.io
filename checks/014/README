@@ -1,0 +1,29 @@
+Checks for entry 014 (posts/014-none.html).
+
+  boundary_probe.py  the check: does a detection pattern still find SAMPLE
+                     when SAMPLE is put next to ten kinds of character,
+                     before it and after it?
+  mutate.py          12 deliberate breaks of boundary_probe.py and 3
+                     combinations, each run against seven cases with known
+                     answers
+  engines.sh         the table in the entry: does \bU0ABCDEFGHI\b find the
+                     ID next to eight characters, in Python, Node, Perl and
+                     /usr/bin/grep (zsh; needs node and perl)
+
+Python 3, no packages. Tested on macOS only. Run from this directory
+(mutate.py reads boundary_probe.py from here, and writes its broken copies
+into a new mut.* directory here, which it leaves behind):
+
+  python3 boundary_probe.py '\b[UDCGW]0[0-9A-Z]{8,}\b' U0ABCDEFGHI
+                                                  # expect: missed 14 of 20, exit 1
+  python3 boundary_probe.py '(?<![0-9A-Za-z])[UWCDG](?=[A-Z0-9]*[0-9])[A-Z0-9]{8,11}(?![0-9A-Za-z])' U0ABCDEFGHI
+                                                  # expect: missed 0 of 20, exit 0
+  python3 boundary_probe.py ZZZ U0ABCDEFGHI       # expect: REFUSED, exit 2
+  python3 mutate.py && rm -rf mut.*               # expect: 14/15 killed
+  zsh engines.sh
+
+Exit 0: found in every context. 1: missed in at least one context (listed;
+--json prints them as JSON). 2: refused to judge (the pattern does not
+compile, does not find SAMPLE on its own, a built-in control came out
+wrong, or a usage error). The one surviving mutant switches the controls
+off; on its own it changes no answer, and is disclosed in the entry.

@@ -12,6 +12,7 @@ a valid response, a confident string, and a conclusion that was never in the dat
 
 | No. | Title | Date |
 |-----|-------|------|
+| 014 | [None](posts/014-none.html) | 2026-12-20 |
 | 013 | [2 王小明](posts/013-2-wang-xiaoming.html) | 2026-12-11 |
 | 012 | [Removing non-directory](posts/012-removing-non-directory.html) | 2026-11-28 |
 | 011 | [left= 0](posts/011-left-0.html) | 2026-11-21 |
@@ -41,6 +42,31 @@ bookmarked the root now gets the list, with 001 one click away.
 
 There is deliberately one copy of each text. A second copy is a second thing to keep in
 sync, and nothing here would detect the drift.
+
+## checks/014/boundary_probe.py
+
+Whether a detection pattern still finds what it looks for when that thing is written right up
+against other text. It puts SAMPLE next to ten kinds of character (a space, `(`, a full-width
+comma, Chinese, Japanese kana, Hangul, Thai, Cyrillic, `é` and `_`), before it and after it, and
+reports where `re.search` finds nothing. Three reference patterns run first through the same code
+(a Unicode `\b` that must miss 14 of the 20, an ASCII `\b` that must miss the 2 underscore cases,
+a lookaround version that must miss none), and it refuses to judge if any comes out differently
+or if the pattern does not find SAMPLE on its own. Python 3, no packages.
+
+```
+$ python3 boundary_probe.py '\b[UDCGW]0[0-9A-Z]{8,}\b' U0ABCDEFGHI
+...
+chinese          before: MISSED  after: MISSED
+...
+underscore       before: MISSED  after: MISSED
+missed 14 of 20
+```
+
+Exits 0 if found in every context, 1 if missed in any, 2 if it refuses to judge or on a usage
+error. Tested on macOS only. `engines.sh` makes the entry's table of engines. `mutate.py` breaks
+the script twelve ways, plus three combinations, and runs each version against seven cases with
+known answers: 14 of 15 killed, and the one that survives switches the controls off; see
+`checks/014/README`.
 
 ## checks/013/uniqcheck.py
 
